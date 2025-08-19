@@ -1,0 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_put_hex.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mwei <mwei@student.42.fr>                  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/19 12:00:50 by mwei              #+#    #+#             */
+/*   Updated: 2025/08/19 13:26:52 by mwei             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_printf.h"
+
+int	ft_put_hex(unsigned int n, int uppercase)
+{
+	int		written;
+	int		result;
+	char	*base;
+	char	digit;
+
+	if (uppercase)
+		base = "0123456789ABCDEF";
+	else
+		base = "0123456789abcdef";
+	written = 0;
+	if (n >= 16)
+	{
+		result = ft_put_hex(n / 16, uppercase);
+		if (result == -1)
+			return (-1);
+		written += result;
+	}
+	digit = base[n % 16];
+	result = write(1, &digit, 1);
+	if (result == -1)
+		return (-1);
+	written += result;
+	return (written);
+}
