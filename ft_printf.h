@@ -6,7 +6,7 @@
 /*   By: mwei <mwei@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 11:54:25 by mwei              #+#    #+#             */
-/*   Updated: 2025/08/19 12:02:41 by mwei             ###   ########.fr       */
+/*   Updated: 2025/08/19 16:46:43 by mwei             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	ft_putchar(char c);
 int	ft_putstr(const char *str);
 int	ft_putnbr(int c);
 int	ft_put_unsigned(unsigned int n);
-int	ft_put_hex(unsigned int n, int uppercase);
+int	ft_put_hex(unsigned long long n, int uppercase);
 int	ft_pointer(void *ptr);
 
 #endif
