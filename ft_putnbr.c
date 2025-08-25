@@ -6,7 +6,7 @@
 /*   By: mwei <mwei@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 15:59:26 by mwei              #+#    #+#             */
-/*   Updated: 2025/08/20 14:07:24 by mwei             ###   ########.fr       */
+/*   Updated: 2025/08/20 16:36:07 by mwei             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,8 @@ int	ft_putnbr(int c)
 	if (num >= 10)
 	{
 		result = ft_putnbr(num / 10);
-		if (result == -1)
-			return (-1);
+		if (result < 0)
+			return (result);
 		written += result;
 	}
 	if (ft_putchar((num % 10) + '0') == -1)

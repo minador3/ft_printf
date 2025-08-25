@@ -6,7 +6,7 @@
 /*   By: mwei <mwei@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 12:00:50 by mwei              #+#    #+#             */
-/*   Updated: 2025/08/20 12:14:19 by mwei             ###   ########.fr       */
+/*   Updated: 2025/08/22 14:25:55 by mwei             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ int	ft_put_hex(unsigned long long n, int uppercase)
 	if (n >= 16)
 	{
 		result = ft_put_hex(n / 16, uppercase);
-		if (result == -1)
-			return (-1);
+		if (result < 0)
+			return (result);
 		written += result;
 	}
 	digit = base[n % 16];

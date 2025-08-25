@@ -6,7 +6,7 @@
 /*   By: mwei <mwei@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 12:01:10 by mwei              #+#    #+#             */
-/*   Updated: 2025/08/19 18:02:49 by mwei             ###   ########.fr       */
+/*   Updated: 2025/08/22 14:25:49 by mwei             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ int	ft_put_unsigned(unsigned int n)
 	if (n >= 10)
 	{
 		result = ft_put_unsigned(n / 10);
-		if (result == -1)
-			return (-1);
+		if (result < 0)
+			return (result);
 		written += result;
 	}
 	digit = (n % 10) + '0';
